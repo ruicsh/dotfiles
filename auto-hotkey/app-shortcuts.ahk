@@ -20,6 +20,21 @@ CHAT_APP := "teams"
 ^0::Send("#s") ; Ctrl+0 to open Start Menu
 ^+x::Send("{PrintScreen}") ; Ctrl+Shift+x to take screenshot
 
+; CAPS LOCK
+; Owned by this script, so power-toys/keyboard-manager must not remap Caps Lock.
+SetCapsLockState("AlwaysOff")
+
+; Hold for Ctrl, tap for Escape.
+*CapsLock:: {
+  Send("{Blind}{LControl down}")
+  startTime := A_TickCount
+  KeyWait("CapsLock")
+  Send("{Blind}{LControl up}")
+  if (A_TickCount - startTime < 200 && A_PriorKey = "CapsLock") {
+    Send("{Escape}")
+  }
+}
+
 ; Chat application configurations
 ChatApps := Map(
   "teams", {exe: "ms-teams.exe", exist: "ahk_exe ms-teams.exe", winTitle: "Microsoft Teams"},

@@ -2,10 +2,6 @@
   "remapKeys": {
     "inProcess": [
       {
-        "originalKeys": "20",
-        "newRemapKeys": "162"
-      },
-      {
         "originalKeys": "91",
         "newRemapKeys": "164"
       },
