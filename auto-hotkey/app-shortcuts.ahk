@@ -19,7 +19,11 @@ CHAT_APP := "teams"
 ^9::Send("#e") ; Ctrl+9 to open File Explorer
 ^0::Send("#s") ; Ctrl+0 to open Start Menu
 ^+x::Send("{PrintScreen}") ; Ctrl+Shift+x to take screenshot
-!Left::Send("{Blind}{LAlt up}^{Left}") ; Alt+Left to Ctrl+Left
+
+; ALT VARIANTS
+!1::OpenOrActivateApp("msedge.exe", "ahk_exe msedge.exe", "Edge")
+!2::OpenOrActivateApp("wt.exe", "ahk_exe WindowsTerminal.exe", "Terminal")
+!3::OpenChatApp()
 
 ; CAPS LOCK
 ; Owned by this script, so no other remapper may touch Caps Lock.
