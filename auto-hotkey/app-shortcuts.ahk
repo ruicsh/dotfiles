@@ -21,17 +21,27 @@ CHAT_APP := "teams"
 ^+x::Send("{PrintScreen}") ; Ctrl+Shift+x to take screenshot
 
 ; CAPS LOCK
-; Owned by this script, so power-toys/keyboard-manager must not remap Caps Lock.
+; Owned by this script, so no other remapper may touch Caps Lock.
 SetCapsLockState("AlwaysOff")
 
-; Hold for Ctrl, tap for Escape.
-*CapsLock:: {
+; Hold for Ctrl, double-tap for Escape.
+*CapsLock:: CapsLockHandler()
+
+CapsLockHandler() {
+  static lastTap := 0
   Send("{Blind}{LControl down}")
   startTime := A_TickCount
   KeyWait("CapsLock")
   Send("{Blind}{LControl up}")
   if (A_TickCount - startTime < 200 && A_PriorKey = "CapsLock") {
-    Send("{Escape}")
+    if (lastTap && A_TickCount - lastTap < 300) {
+      lastTap := 0
+      Send("{Escape}")
+    } else {
+      lastTap := A_TickCount
+    }
+  } else {
+    lastTap := 0
   }
 }
 
