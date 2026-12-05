@@ -37,7 +37,6 @@ Neovim config is on a separate [repo](https://github.com/ruicsh/nvim-config).
 - [AutoHotkey](https://github.com/AutoHotkey/AutoHotkey) OS automation
 - [MinGW-W64](https://github.com/niXman/mingw-builds-binaries) Build tools
 - [PowerShell](https://github.com/PowerShell/PowerShell) Shell
-- [PowerToys](https://github.com/microsoft/PowerToys) OS customization
 - [Windows Terminal](https://github.com/microsoft/terminal) Terminal
 
 ### Package management
@@ -45,7 +44,7 @@ Neovim config is on a separate [repo](https://github.com/ruicsh/nvim-config).
 Two manifests, for two environments:
 
 - `winget/packages.json` — winget export; covers GUI and Store apps. Restore with `winget import -i winget/packages.json`.
-- `scoop/packages.txt` — Scoop package list for machines where winget is blocked. Covers the CLI tools plus extras like AutoHotkey and PowerToys.
+- `scoop/packages.txt` — Scoop package list for machines where winget is blocked. Covers the CLI tools plus extras like AutoHotkey.
 
 ```powershell
 scoop bucket add extras

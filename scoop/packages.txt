@@ -13,7 +13,6 @@
 
 extras/autohotkey
 extras/carapace-bin
-extras/powertoys
 main/7zip
 main/atuin
 main/bat
