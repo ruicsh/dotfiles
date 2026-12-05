@@ -227,20 +227,6 @@ vnoremap < <gv
 vnoremap > >gv
 " }}}
 
-" Diff conflict resolution mappings
-augroup DiffConflictMaps
-  autocmd!
-  autocmd BufWinEnter * if &diff | call s:DiffConflictMaps() | endif
-augroup END
-
-function! s:DiffConflictMaps() abort
-  nnoremap <buffer> co :diffget LOCAL<CR>
-  nnoremap <buffer> ct :diffget REMOTE<CR>
-  nnoremap <buffer> cb :diffget LOCAL<CR>:diffget REMOTE<CR>
-  nnoremap <buffer> c0 :diffput<CR>
-endfunction
-" }}}
-
 " PLUGINS {{{
 filetype plugin indent on
 runtime macros/matchit.vim

@@ -66,15 +66,6 @@
   pager = less -FRX # -F: no pager if output fits, -R: keep colors, -X: don't clear on exit
   symlinks = true # materialize symlinks on checkout (Windows defaults to false)
 
-[diff]
-  tool = nvimdiff
-
-[difftool]
-  prompt = false
-
-[difftool.nvimdiff]
-  cmd = NVIM_APPNAME=vim nvim -d "$LOCAL" "$REMOTE"
-
 [fetch]
   prune = true # remove local branches that have been deleted upstream
 
@@ -92,7 +83,6 @@
 
 [merge]
   autoStash = true # stash local changes before merging
-  tool = nvimdiff
 
 [pull]
   autoStash = true # stash local changes before pulling
