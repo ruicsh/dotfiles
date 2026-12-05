@@ -5,7 +5,7 @@ Set-Alias g  git
 # Use the minimal config for a single file, the full config otherwise.
 function v {
   if ($args.Count -eq 1 -and -not (Test-Path -LiteralPath $args[0] -PathType Container)) {
-    $env:NVIM_APPNAME = 'nvim-lite'
+    $env:NVIM_APPNAME = 'vim'
     try { nvim @args }
     finally { Remove-Item Env:NVIM_APPNAME -ErrorAction SilentlyContinue }
   } else {

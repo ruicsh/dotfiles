@@ -24,7 +24,7 @@ alias ....='cd ../../..'
 # Use the minimal config for a single file, the full config otherwise.
 v() {
   if (( $# == 1 )) && [[ $1 != -* && ! -d $1 ]]; then
-    NVIM_APPNAME=nvim-lite nvim "$@"
+    NVIM_APPNAME=vim nvim "$@"
   else
     nvim "$@"
   fi
