@@ -90,7 +90,8 @@ so one symlink covers both:
 ln -sfn ~/dotfiles/agents ~/.agents
 ```
 
-`agents/skills/` is gitignored; `agents/.skill-lock.json` is tracked.
+`agents/skills/` and `agents/.skill-lock.json` are gitignored; `agents/skills.txt`
+lists the packs to install.
 `~/.config/agents` does not exist. Callers reference `~/.agents/...` directly.
 
 ### Skills
@@ -115,8 +116,8 @@ npx skills update
 - `build`, `commit`, `plan`, and `review` are owned by `ruicsh/skills`. Edit them there, then
   `npx skills update`. OpenCode needs a command wrapper because it has no skill-to-slash
   mapping; Claude and Copilot map the skill directory name to the slash command themselves.
-- `~/.agents/.skill-lock.json` records source and hash per skill. It is tracked, so
-  the installed list survives a fresh machine.
+- `~/.agents/.skill-lock.json` records source and hash per skill. It is machine-local
+  and gitignored; a new machine rebuilds it from `agents/skills.txt`.
 - Copilot CLI turns `~/.config/copilot/skills/<name>/SKILL.md` into a slash command from
   its frontmatter. Claude imports shared prompts with `@`. Copilot resolves `@` in
   `.github/copilot-instructions.md` and `AGENTS.md`, but **not** in the home-level
@@ -127,12 +128,15 @@ New machine, after linking the repo:
 
 ```sh
 ln -sfn ~/dotfiles/agents ~/.agents   # must exist before the CLI runs
-npx skills update -g -y               # reinstalls every locked skill missing on disk
+npx skills add addyosmani/agent-skills -g -a opencode claude-code github-copilot -y
+npx skills add ruicsh/skills -g -a opencode claude-code github-copilot -y
 npx skills list -g                    # verify: all entries "tracked"
 ```
 
-`update -g` is the restore path. There is no `skills install -g` yet; the project
-lock uses `npx skills experimental_install` instead. Remove a stray real
+`agents/skills.txt` holds the same source names for copy-paste. Each `add` installs
+every skill in the repo at its current HEAD, so a fresh machine gets the latest
+version, not the one already installed elsewhere. There is no `skills install -g`;
+the project lock uses `npx skills experimental_install` instead. Remove a stray real
 `~/.agents` dir first, or `ln` nests the link inside it.
 
 Shared rules live once, in the installed skills. The intent → skill router and the

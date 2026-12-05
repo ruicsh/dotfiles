@@ -1,0 +1,2 @@
+addyosmani/agent-skills
+ruicsh/skills
