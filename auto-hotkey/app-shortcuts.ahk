@@ -19,6 +19,7 @@ CHAT_APP := "teams"
 ^9::Send("#e") ; Ctrl+9 to open File Explorer
 ^0::Send("#s") ; Ctrl+0 to open Start Menu
 ^+x::Send("{PrintScreen}") ; Ctrl+Shift+x to take screenshot
+!Left::Send("{Blind}{LAlt up}^{Left}") ; Alt+Left to Ctrl+Left
 
 ; CAPS LOCK
 ; Owned by this script, so no other remapper may touch Caps Lock.
