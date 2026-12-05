@@ -2,6 +2,7 @@
 !.gitignore
 !opencode.json
 !tui.json
+!cli.json
 !prompts/
 !prompts/**
 !commands/

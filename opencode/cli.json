@@ -1,0 +1,30 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "nordstone"
+  },
+  "prompt": {
+    "paste": "full"
+  },
+  "keybinds": {
+    "session.half.page.up": [
+      "ctrl+b"
+    ],
+    "session.half.page.down": [
+      "ctrl+f"
+    ]
+  },
+  "diffs": {
+    "wrap": "word"
+  },
+  "session": {
+    "sidebar": "auto",
+    "scrollbar": false,
+    "thinking": "show",
+    "verbosity": "high"
+  },
+  "tabs": {
+    "mode": "off"
+  },
+  "animations": true
+}
