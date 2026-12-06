@@ -44,7 +44,7 @@
   rs = reset
   sh = stash --include-untracked 
   shp = stash pop
-  shc = stash clear
+  shx = stash clear
   shs = stash show
   ss = status 
   sw = switch
@@ -65,6 +65,10 @@
   excludesFile = ~/.config/git/ignore
   pager = less -FRX # -F: no pager if output fits, -R: keep colors, -X: don't clear on exit
   symlinks = true # materialize symlinks on checkout (Windows defaults to false)
+
+[diff]
+  colorMoved = zebra
+  algorithm = histogram
 
 [fetch]
   prune = true # remove local branches that have been deleted upstream
