@@ -2,22 +2,34 @@
 
 "$schema" = 'https://starship.rs/config-schema.json'
 
+palette = "nord"
+
+# Windows (OneDrive/Defender/UNC paths) can exceed the 30ms/500ms defaults,
+# which silently drops git modules. Room for repo scan and git calls.
+scan_timeout = 50
+command_timeout = 2000
+
 format = """
-(#88c0d0)\
 $directory\
-$git_branch$git_commit$git_state$git_metrics$git_status\
+$git_branch$git_commit$git_state$git_status\
 $line_break\
 $character\
 """
 
+[palettes.nord]
+frost = "#88c0d0"
+blue = "#81a1c1"
+teal = "#8fbcbb"
+deep = "#5e81ac"
+
 [git_branch]
 format = "[ $symbol$branch(:$remote_branch) ]($style)"
 symbol = " "
-style = "fg:#81a1c1"
+style = "fg:blue"
 
 [git_status]
 format = "[$ahead_behind$diverged$stashed$staged$untracked$modified$conflicted]($style)"
-style = "fg:#8fbcbb"
+style = "fg:teal"
 ahead="↑${count}"
 behind=" ↓${count}"
 conflicted = " ×${count}"
@@ -27,26 +39,13 @@ staged=" +${count}"
 stashed=" \\$${count}"
 untracked=" ?${count}"
 
-[shell]
-disabled = false
-
 [directory]
 format = "[» $path ]($style)"
-style = "fg:#5e81ac"
+style = "fg:deep"
 truncate_to_repo = true
 truncation_length = 4
 
 [character]
-success_symbol = "[\\$](#88c0d0)"
-error_symbol = "[\\$](#88c0d0)"
-
-# Disable the package module, hiding it from the prompt completely
-[package]
-disabled = true
-
-[aws]
-disabled = true
-
-[nodejs]
-disabled = true
+success_symbol = "[\\$](frost)"
+error_symbol = "[\\$](bold red)"
 
