@@ -51,6 +51,12 @@
         },
         {
           "PackageIdentifier": "Microsoft.PowerShell"
+        },
+        {
+          "PackageIdentifier": "BrechtSanders.WinLibs.POSIX.UCRT"
+        },
+        {
+          "PackageIdentifier": "Neovim.Neovim"
         }
       ],
       "SourceDetails": {
