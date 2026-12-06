@@ -12,7 +12,8 @@
     ],
     "session.half.page.down": [
       "ctrl+f"
-    ]
+    ],
+    "session.toggle.thinking": "ctrl+t"
   },
   "diffs": {
     "wrap": "word"
