@@ -13,7 +13,7 @@
     "session.half.page.down": [
       "ctrl+f"
     ],
-    "session.toggle.thinking": "ctrl+t"
+    "session.verbosity.cycle": "ctrl+t"
   },
   "diffs": {
     "wrap": "word"
@@ -22,7 +22,7 @@
     "sidebar": "auto",
     "scrollbar": false,
     "thinking": "show",
-    "verbosity": "high"
+    "verbosity": "medium"
   },
   "tabs": {
     "mode": "off"
