@@ -142,10 +142,10 @@ Shared rules live once, in the installed skills. The intent → skill router and
 tone and minimal-change rules are read straight from `~/.agents/skills/`, so nothing
 is copied into this repo. Harnesses consume each file their own way:
 
-| File | OpenCode | Claude | Copilot |
-| --- | --- | --- | --- |
-| `skills/skill-router/SKILL.md` | `instructions` array | `@~/.agents/...` | symlink to `*.instructions.md` |
-| `skills/terse-voice/SKILL.md` | `instructions` array | `@~/.agents/...` | symlink to `*.instructions.md` |
+| File                             | OpenCode             | Claude           | Copilot                        |
+| -------------------------------- | -------------------- | ---------------- | ------------------------------ |
+| `skills/skill-router/SKILL.md`   | `instructions` array | `@~/.agents/...` | symlink to `*.instructions.md` |
+| `skills/terse-voice/SKILL.md`    | `instructions` array | `@~/.agents/...` | symlink to `*.instructions.md` |
 | `skills/minimal-change/SKILL.md` | `instructions` array | `@~/.agents/...` | symlink to `*.instructions.md` |
 
 Copilot gets `skill-router.instructions.md`, `terse-voice.instructions.md`, and
@@ -177,11 +177,11 @@ skill-to-slash mapping, so `opencode.json` maps them:
 `build` and `ship` need the longer wrapper because `$ARGUMENTS` must reach the skill, and a
 bare `@<skill-id>` cannot carry it.
 
-| Agent | Where | Shape |
-| --- | --- | --- |
-| OpenCode | `opencode.json` `commands` | `@<skill>` for `commit`/`plan`/`review`, inline wrapper for `build`/`ship` |
-| Claude | `claude/commands/<name>.md` | none — all five come from `~/.agents/skills/<name>` |
-| Copilot | `copilot/skills/<name>` | symlink to `~/.agents/skills/<name>` |
+| Agent    | Where                       | Shape                                                                      |
+| -------- | --------------------------- | -------------------------------------------------------------------------- |
+| OpenCode | `opencode.json` `commands`  | `@<skill>` for `commit`/`plan`/`review`, inline wrapper for `build`/`ship` |
+| Claude   | `claude/commands/<name>.md` | none — all five come from `~/.agents/skills/<name>`                        |
+| Copilot  | `copilot/skills/<name>`     | symlink to `~/.agents/skills/<name>`                                       |
 
 - `review` loads `code-review-and-quality` in the main session.
 - `ship` fans out to review, security, and test subagents, then merges their reports plus a
@@ -191,7 +191,7 @@ bare `@<skill-id>` cannot carry it.
 - `plan` writes `tasks/plan.md` from a spec and defers the decomposition method to
   `planning-and-task-breakdown`. It never implements; `build` consumes its output.
 
-OpenCode models: `build` and `commit` on `opencode-go/deepseek-v4.1-flash`, `plan`,
+OpenCode models: `build` and `commit` on `opencode-go/muse-ember-1.1-free`, `plan`,
 `review`, and `ship` on `opencode-go/deepseek-v4-pro`. Claude and Copilot use the session
 model.
 
@@ -203,5 +203,4 @@ loading its skill, then reports. They are registered in `opencode.json` under
 `agents` with `system: {file:...}` and `mode: subagent`.
 
 Review, audit, and reasoning route to `opencode-go/deepseek-v4-pro`; mechanical
-execution stays on `opencode-go/deepseek-v4.1-flash`.
-
+execution stays on `opencode-go/muse-ember-1.1-free`.

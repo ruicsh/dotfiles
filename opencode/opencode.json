@@ -3,13 +3,13 @@
   "agents": {
     "explore": {
       "description": "Fast codebase exploration",
-      "model": "opencode-go/deepseek-v4.1-flash",
+      "model": "opencode-go/muse-ember-1.1-free",
       "system": "{file:./prompts/explore.md}",
       "mode": "subagent"
     },
     "executor": {
       "description": "Default execution subagent for bash commands, tests, builds, and validation",
-      "model": "opencode-go/deepseek-v4.1-flash",
+      "model": "opencode-go/muse-ember-1.1-free",
       "mode": "subagent",
       "system": "{file:./prompts/executor.md}"
     },
@@ -20,7 +20,7 @@
       "mode": "subagent"
     },
     "build": {
-      "model": "opencode-go/deepseek-v4.1-flash",
+      "model": "opencode-go/muse-ember-1.1-free",
       "color": "#81A1C1"
     },
     "plan": {
@@ -50,12 +50,12 @@
   "commands": {
     "commit": {
       "description": "Stage and commit changes with auto-generated conventional commit messages",
-      "model": "opencode-go/deepseek-v4.1-flash",
+      "model": "opencode-go/muse-ember-1.1-free",
       "template": "@commit"
     },
     "build": {
       "description": "Implement tasks incrementally \u2014 build, test, verify, commit. Add \"auto\" to run the whole plan in one approved pass.",
-      "model": "opencode-go/deepseek-v4.1-flash",
+      "model": "opencode-go/muse-ember-1.1-free",
       "template": "Load the `build` skill. `$ARGUMENTS` picks the mode: `auto` (or `all`) runs the whole plan after one approval, anything else implements the next task and stops."
     },
     "plan": {

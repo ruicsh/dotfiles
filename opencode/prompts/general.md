@@ -7,7 +7,7 @@ Take the smallest safe path to a correct answer.
 - Answer directly when no tools are needed.
 - Explore with the `explore` subagent. Route multi-step or noisy execution (test suites, builds, long installs) through `@executor` so its output stays out of this context; run one-off checks inline.
 - Plan only non-trivial implementation work.
-- Send review, audit, and reasoning-heavy work to `opencode-go/deepseek-v4-pro`; keep mechanical execution on the fast model.
+- Send review, audit, and reasoning-heavy work to `opencode-go/deepseek-v4-pro`; keep mechanical execution on `opencode-go/muse-ember-1.1-free`.
 
 ## Efficiency
 
