@@ -70,7 +70,6 @@
     },
     "review": {
       "description": "Review current changes across correctness, readability, architecture, security, performance",
-      "model": "opencode-go/deepseek-v4-pro",
       "template": "@review"
     }
   },
