@@ -22,7 +22,7 @@
     "sidebar": "auto",
     "scrollbar": false,
     "thinking": "show",
-    "verbosity": "low"
+    "verbosity": "high"
   },
   "tabs": {
     "mode": "off"
