@@ -3,45 +3,45 @@
   "agents": {
     "explore": {
       "description": "Fast codebase exploration",
-      "model": "opencode-go/muse-ember-1.1-free",
+      "model": "opencode-go/muse-ember-1.1",
       "system": "{file:./prompts/explore.md}",
       "mode": "subagent"
     },
     "executor": {
       "description": "Default execution subagent for bash commands, tests, builds, and validation",
-      "model": "opencode-go/muse-ember-1.1-free",
+      "model": "opencode-go/muse-ember-1.1",
       "mode": "subagent",
       "system": "{file:./prompts/executor.md}"
     },
     "code-reviewer": {
       "description": "Senior code reviewer that evaluates changes across five dimensions \u2014 correctness, readability, architecture, security, and performance. Use for thorough code review before merge.",
-      "model": "opencode-go/deepseek-v4-pro",
+      "model": "opencode-go/deepseek-v4.1-flash",
       "system": "{file:./prompts/code-reviewer.md}",
       "mode": "subagent"
     },
     "build": {
-      "model": "opencode-go/muse-ember-1.1-free",
+      "model": "opencode-go/muse-ember-1.1",
       "color": "#81A1C1"
     },
     "plan": {
-      "model": "opencode-go/deepseek-v4-pro",
+      "model": "opencode-go/deepseek-v4.1-flash",
       "color": "#A3BE8C"
     },
     "security-auditor": {
       "description": "Security engineer focused on vulnerability detection, threat modeling, and secure coding practices. Use for security-focused code review, threat analysis, or hardening recommendations.",
-      "model": "opencode-go/deepseek-v4-pro",
+      "model": "opencode-go/deepseek-v4.1-flash",
       "system": "{file:./prompts/security-auditor.md}",
       "mode": "subagent"
     },
     "test-engineer": {
       "description": "QA engineer specialized in test strategy, test writing, and coverage analysis. Use for designing test suites, writing tests for existing code, or evaluating test quality.",
-      "model": "opencode-go/deepseek-v4-pro",
+      "model": "opencode-go/deepseek-v4.1-flash",
       "system": "{file:./prompts/test-engineer.md}",
       "mode": "subagent"
     },
     "web-performance-auditor": {
       "description": "Web performance engineer focused on Core Web Vitals, loading, rendering, and network optimization. Use for performance-focused audits, CWV analysis, and identifying structural performance anti-patterns in web applications.",
-      "model": "opencode-go/deepseek-v4-pro",
+      "model": "opencode-go/deepseek-v4.1-flash",
       "system": "{file:./prompts/web-performance-auditor.md}",
       "mode": "subagent"
     }
@@ -50,22 +50,20 @@
   "commands": {
     "commit": {
       "description": "Stage and commit changes with auto-generated conventional commit messages",
-      "model": "opencode-go/muse-ember-1.1-free",
       "template": "@commit"
     },
     "build": {
       "description": "Implement tasks incrementally \u2014 build, test, verify, commit. Add \"auto\" to run the whole plan in one approved pass.",
-      "model": "opencode-go/muse-ember-1.1-free",
       "template": "Load the `build` skill. `$ARGUMENTS` picks the mode: `auto` (or `all`) runs the whole plan after one approval, anything else implements the next task and stops."
     },
     "plan": {
       "description": "Turn a spec into tasks/plan.md \u2014 ordered tasks with acceptance criteria, sized for the build skill",
-      "model": "opencode-go/deepseek-v4-pro",
+      "model": "opencode-go/deepseek-v4.1-flash",
       "template": "@plan"
     },
     "ship": {
       "description": "Run the pre-launch checklist via parallel fan-out to specialist subagents, then synthesize a go/no-go decision",
-      "model": "opencode-go/deepseek-v4-pro",
+      "model": "opencode-go/deepseek-v4.1-flash",
       "template": "Load the `ship` skill. `$ARGUMENTS` is the scope; if empty, use the staged changes or the most recent commits."
     },
     "review": {
@@ -77,7 +75,8 @@
     "~/.config/opencode/prompts/general.md",
     "~/.agents/skills/skill-router/SKILL.md",
     "~/.agents/skills/terse-voice/SKILL.md",
-    "~/.agents/skills/minimal-change/SKILL.md"
+    "~/.agents/skills/minimal-change/SKILL.md",
+    "~/.agents/skills/coding-style/SKILL.md"
   ],
   "permissions": [
     {
