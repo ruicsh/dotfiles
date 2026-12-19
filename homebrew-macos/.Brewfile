@@ -7,6 +7,8 @@ brew "git"
 brew "git-lfs"
 # Manage multiple git users on one machine
 brew "gituser"
+# Handy way to save and run project-specific commands
+brew "just"
 # Color management engine supporting ICC profiles
 brew "little-cms2"
 # Command-line interface for SQLite

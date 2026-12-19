@@ -29,6 +29,9 @@
           "PackageIdentifier": "jqlang.jq"
         },
         {
+          "PackageIdentifier": "Casey.Just"
+        },
+        {
           "PackageIdentifier": "junegunn.fzf"
         },
         {

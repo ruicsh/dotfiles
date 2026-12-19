@@ -11,6 +11,7 @@ Neovim config is on a separate [repo](https://github.com/ruicsh/nvim-config).
 - [fd](https://github.com/sharkdp/fd) Alternative to `find`
 - [fzf](https://github.com/junegunn/fzf) Fuzzy finder
 - [jq](https://github.com/jqlang/jq) JSON processor
+- [just](https://github.com/casey/just) Command runner
 - [lsd](https://github.com/lsd-rs/lsd) Alternative to `ls`
 - [neovim](https://github.com/neovim/neovim) Code editor
 - [opencode](https://github.com/sst/opencode) AI coding agent

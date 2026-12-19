@@ -25,6 +25,7 @@ main/fd
 main/fzf
 main/gcc
 main/jq
+main/just
 main/lsd
 main/neovim
 main/pwsh
