@@ -8,8 +8,10 @@ Neovim config is on a separate [repo](https://github.com/ruicsh/nvim-config).
 - [bat](https://github.com/sharkdp/bat) Alternative to `cat`
 - [carapace](https://github.com/carapace-sh/carapace-bin) Command completion
 - [claude-code](https://claude.com/product/claude-code) AI coding agent
+- [copilot-cli](https://github.com/github/copilot-cli) AI coding agent
 - [fd](https://github.com/sharkdp/fd) Alternative to `find`
 - [fzf](https://github.com/junegunn/fzf) Fuzzy finder
+- [git](https://github.com/git/git) Version control
 - [jq](https://github.com/jqlang/jq) JSON processor
 - [just](https://github.com/casey/just) Command runner
 - [lsd](https://github.com/lsd-rs/lsd) Alternative to `ls`
@@ -18,15 +20,9 @@ Neovim config is on a separate [repo](https://github.com/ruicsh/nvim-config).
 - [ripgrep](https://github.com/BurntSushi/ripgrep) Alternative to `grep`
 - [starship](https://github.com/starship/starship) Prompt
 - [tmux](https://github.com/tmux/tmux) Multiplexer
-- [vim](https://github.com/vim/vim) Text editor
 - [yazi](https://github.com/sxyazi/yazi) File manager
 - [zoxide](https://github.com/ajeetdsouza/zoxide) Alternative to `cd`
 - [zsh](https://www.zsh.org/) Shell
-
-## Cross-platform (macOS/Windows)
-
-- [git](https://github.com/git/git) Version control
-- [vimium](https://github.com/philc/vimium) Browser vim keybinds
 
 ## macOS
 
@@ -36,7 +32,6 @@ Neovim config is on a separate [repo](https://github.com/ruicsh/nvim-config).
 ## Windows
 
 - [AutoHotkey](https://github.com/AutoHotkey/AutoHotkey) OS automation
-- [MinGW-W64](https://github.com/niXman/mingw-builds-binaries) Build tools
 - [PowerShell](https://github.com/PowerShell/PowerShell) Shell
 - [Windows Terminal](https://github.com/microsoft/terminal) Terminal
 
@@ -74,5 +69,3 @@ New-Item -ItemType Junction `
   -Path "$HOME\.config\powershell" `
   -Target "$HOME\dotfiles\powershell"
 ```
-
-
