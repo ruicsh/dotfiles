@@ -1,3 +1,2 @@
 addyosmani/agent-skills
-pbakaus/impeccable
 ruicsh/skills
